@@ -1,0 +1,235 @@
+/*
+ * AuthSys Atelier Console — 设计令牌（浅色 + 深色双主题）。
+ * 规则：品牌色、中性层级、语义色、字体与圆角统一由变量注入；组件级结构调整放 element.css。
+ */
+
+:root {
+  /* ---- 品牌主色：北欧深蓝 Nordic Sapphire (#2558B8) ---- */
+  --el-color-primary: #2558b8;
+  --el-color-primary-light-3: #5b82cc;
+  --el-color-primary-light-5: #87a5dd;
+  --el-color-primary-light-7: #b6c9ec;
+  --el-color-primary-light-8: #d1def4;
+  --el-color-primary-light-9: #edf3fd;
+  --el-color-primary-dark-2: #1e499b;
+
+  /* ---- 代理端品牌标识色：深松青 Deep Pine Teal ---- */
+  --as-agent-accent: #0d7a6f;
+  --as-agent-accent-soft: #ecfdf8;
+  --as-agent-accent-border: #b7e4db;
+
+  /* ---- 克制语义色（苔绿 / 暖琥珀 / 深绯红 / 灰蓝） ---- */
+  --el-color-success: #15803d;
+  --el-color-success-light-3: #4ca36c;
+  --el-color-success-light-5: #7dc095;
+  --el-color-success-light-7: #b2dbbf;
+  --el-color-success-light-8: #ceead7;
+  --el-color-success-light-9: #ecfdf3;
+  --el-color-success-dark-2: #116631;
+
+  --el-color-warning: #b45309;
+  --el-color-warning-light-3: #c97d42;
+  --el-color-warning-light-5: #dba579;
+  --el-color-warning-light-7: #ebc9ad;
+  --el-color-warning-light-8: #f4dec9;
+  --el-color-warning-light-9: #fffbeb;
+  --el-color-warning-dark-2: #92400e;
+
+  --el-color-danger: #b91c1c;
+  --el-color-danger-light-3: #ce5555;
+  --el-color-danger-light-5: #df8686;
+  --el-color-danger-light-7: #eeb8b8;
+  --el-color-danger-light-8: #f5d2d2;
+  --el-color-danger-light-9: #fef2f2;
+  --el-color-danger-dark-2: #991b1b;
+
+  --el-color-info: #64748b;
+  --el-color-info-light-3: #8b98ab;
+  --el-color-info-light-5: #aab4c4;
+  --el-color-info-light-7: #cbd3df;
+  --el-color-info-light-8: #dde3ec;
+  --el-color-info-light-9: #f1f5f9;
+  --el-color-info-dark-2: #475569;
+
+  /* ---- 统一控件高度与圆角、字体栈 ---- */
+  --el-component-size: 36px;
+  --el-component-size-small: 30px;
+  --el-component-size-large: 42px;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 9999px;
+  --as-font-display:
+    'Plus Jakarta Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --el-font-family:
+    'DM Sans', 'Plus Jakarta Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --as-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  /* ---- 柔和表面层级（浅色） ---- */
+  --as-bg-page: #f6f7f9;
+  --as-bg-sidebar: #fbfcfd;
+  --as-bg-topbar: rgba(255, 255, 255, 0.88);
+  --as-bg-card: #ffffff;
+  --as-bg-subtle: #f2f4f7;
+  --as-bg-hover: #f5f7fa;
+  --as-border: #e5e7eb;
+  --as-border-subtle: #edf0f4;
+  --as-border-strong: #d4d4d8;
+  --as-shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 20px -6px rgba(24, 24, 27, 0.05);
+  --as-shadow-card-hover: 0 2px 4px rgba(24, 24, 27, 0.05), 0 12px 28px -10px rgba(37, 88, 184, 0.14);
+  --as-shadow-pop: 0 16px 40px -10px rgba(24, 24, 27, 0.16), 0 2px 8px rgba(24, 24, 27, 0.06);
+  --as-focus-ring: 0 0 0 3px rgba(37, 88, 184, 0.14);
+
+  /* ---- 空间尺寸 ---- */
+  --as-sidebar-w: 256px;
+  --as-sidebar-w-collapsed: 68px;
+  --as-topbar-h: 60px;
+  --as-radius: 12px;
+  --as-radius-sm: 8px;
+  --as-radius-xs: 6px;
+  --as-page-pad: 28px;
+
+  /* ---- Element Plus 中性色对齐 ---- */
+  --el-bg-color-page: var(--as-bg-page);
+  --el-bg-color: var(--as-bg-card);
+  --el-bg-color-overlay: var(--as-bg-card);
+  --el-border-color-lighter: var(--as-border-subtle);
+  --el-border-color-light: var(--as-border);
+  --el-border-color: var(--as-border-strong);
+  --el-border-color-hover: #a1a1aa;
+  --el-fill-color: #eceff4;
+  --el-fill-color-light: var(--as-bg-subtle);
+  --el-fill-color-lighter: #f8f9fb;
+  --el-fill-color-blank: var(--as-bg-card);
+  --el-text-color-primary: #18181b;
+  --el-text-color-regular: #3f3f46;
+  --el-text-color-secondary: #71717a;
+  --el-text-color-placeholder: #a1a1aa;
+
+  /* ---- 表格 ---- */
+  --el-table-header-bg-color: var(--as-bg-subtle);
+  --el-table-header-text-color: var(--el-text-color-secondary);
+  --el-table-row-hover-bg-color: #f6f8fc;
+  --el-table-border-color: var(--as-border-subtle);
+  --el-table-text-color: var(--el-text-color-regular);
+
+  /* ---- 侧边栏激活态 ---- */
+  --as-menu-active-bg: var(--el-color-primary);
+  --as-menu-active-color: #ffffff;
+  --as-menu-active-icon: #ffffff;
+  --as-menu-active-shadow: 0 2px 8px -2px rgba(37, 88, 184, 0.36);
+  --as-agent-menu-active-bg: var(--as-agent-accent);
+  --as-agent-menu-active-color: #ffffff;
+  --as-agent-menu-active-icon: #ffffff;
+  --as-agent-menu-active-shadow: 0 2px 8px -2px rgba(13, 122, 111, 0.36);
+
+  /* ---- 图表 ---- */
+  --as-chart-1: #2558b8;
+  --as-chart-2: #87a5dd;
+  --as-chart-3: #15803d;
+  --as-chart-4: #d97706;
+  --as-chart-grid: var(--as-border);
+
+  color-scheme: light;
+}
+
+/* ---- 深色模式（配合 element-plus/theme-chalk/dark/css-vars.css，html.dark） ---- */
+html.dark {
+  --el-color-primary: #4c82f7;
+  --el-color-primary-light-3: #3d66c4;
+  --el-color-primary-light-5: #304e96;
+  --el-color-primary-light-7: #24386a;
+  --el-color-primary-light-8: #1e2e54;
+  --el-color-primary-light-9: #17233e;
+  --el-color-primary-dark-2: #729df9;
+
+  --as-agent-accent: #2dd4bf;
+  --as-agent-accent-soft: #112a2a;
+  --as-agent-accent-border: #1c4b47;
+
+  --el-color-success: #34d399;
+  --el-color-success-light-3: #28a679;
+  --el-color-success-light-5: #1f7d5c;
+  --el-color-success-light-7: #185741;
+  --el-color-success-light-8: #154434;
+  --el-color-success-light-9: #112b23;
+  --el-color-success-dark-2: #6ee7b7;
+
+  --el-color-warning: #fbbf24;
+  --el-color-warning-light-3: #c99a22;
+  --el-color-warning-light-5: #99761f;
+  --el-color-warning-light-7: #6b531b;
+  --el-color-warning-light-8: #544219;
+  --el-color-warning-light-9: #2c2414;
+  --el-color-warning-dark-2: #fcd34d;
+
+  --el-color-danger: #f87171;
+  --el-color-danger-light-3: #c65c5e;
+  --el-color-danger-light-5: #96494c;
+  --el-color-danger-light-7: #69363a;
+  --el-color-danger-light-8: #522d31;
+  --el-color-danger-light-9: #2d1a1e;
+  --el-color-danger-dark-2: #fca5a5;
+
+  --el-color-info: #94a3b8;
+  --el-color-info-light-3: #728096;
+  --el-color-info-light-5: #576376;
+  --el-color-info-light-7: #3e4857;
+  --el-color-info-light-8: #313946;
+  --el-color-info-light-9: #1f2530;
+  --el-color-info-dark-2: #cbd5e1;
+
+  --as-bg-page: #0e1116;
+  --as-bg-sidebar: #12161d;
+  --as-bg-topbar: rgba(18, 22, 29, 0.86);
+  --as-bg-card: #171c26;
+  --as-bg-subtle: #1e2430;
+  --as-bg-hover: #212836;
+  --as-border: #272e3d;
+  --as-border-subtle: #202736;
+  --as-border-strong: #374151;
+  --as-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 4px 16px -6px rgba(0, 0, 0, 0.36);
+  --as-shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 10px 26px -8px rgba(0, 0, 0, 0.52);
+  --as-shadow-pop: 0 18px 42px -10px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --as-focus-ring: 0 0 0 3px rgba(76, 130, 247, 0.24);
+
+  --el-bg-color-page: var(--as-bg-page);
+  --el-bg-color: var(--as-bg-card);
+  --el-bg-color-overlay: #1c222e;
+  --el-border-color-lighter: var(--as-border-subtle);
+  --el-border-color-light: var(--as-border);
+  --el-border-color: var(--as-border-strong);
+  --el-border-color-hover: #525d73;
+  --el-fill-color: #232a38;
+  --el-fill-color-light: var(--as-bg-subtle);
+  --el-fill-color-lighter: #1a202c;
+  --el-fill-color-blank: var(--as-bg-card);
+  --el-text-color-primary: #f4f4f5;
+  --el-text-color-regular: #d4d4d8;
+  --el-text-color-secondary: #a1a1aa;
+  --el-text-color-placeholder: #71717a;
+
+  --el-table-header-bg-color: var(--as-bg-subtle);
+  --el-table-row-hover-bg-color: #1d2432;
+  --el-table-border-color: var(--as-border-subtle);
+  --el-table-tr-bg-color: var(--as-bg-card);
+  --el-table-bg-color: var(--as-bg-card);
+
+  --as-menu-active-bg: #243354;
+  --as-menu-active-color: #f4f4f5;
+  --as-menu-active-icon: #8cb2fb;
+  --as-menu-active-shadow: inset 0 0 0 1px rgba(76, 130, 247, 0.35);
+  --as-agent-menu-active-bg: #133131;
+  --as-agent-menu-active-color: #f4f4f5;
+  --as-agent-menu-active-icon: #2dd4bf;
+  --as-agent-menu-active-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.32);
+
+  --as-chart-1: #5b8ff9;
+  --as-chart-2: #93b4fb;
+  --as-chart-3: #34d399;
+  --as-chart-4: #fbbf24;
+  --as-chart-grid: #272e3d;
+
+  color-scheme: dark;
+}

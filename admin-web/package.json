@@ -1,0 +1,28 @@
+{
+  "name": "authsys-admin-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AuthSys 管理后台 / 代理后台前端 (Vue 3 + Vite + Element Plus)",
+  "scripts": {
+    "dev": "node scripts/gen-element.mjs && vite",
+    "build": "node scripts/gen-element.mjs && vue-tsc --noEmit && vite build",
+    "type-check": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "2.3.2",
+    "axios": "1.21.0",
+    "element-plus": "2.14.7",
+    "pinia": "4.1.0",
+    "vue": "3.5.44",
+    "vue-router": "5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@vitejs/plugin-vue": "6.0.10",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vue-tsc": "3.3.14"
+  }
+}

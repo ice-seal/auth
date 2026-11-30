@@ -1,0 +1,9 @@
+/* 卡密详情弹窗里几张小表格共用的外框。各组件用 <style scoped src> 引入，所以仍然是 scoped 的。 */
+.sub-table {
+  border: 1px solid var(--as-border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.sub-table :deep(.el-table__empty-block) {
+  min-height: 82px;
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AuthSys C++ 示例程序（报价计算器：防破解接入示范，Dear ImGui + DirectX 11）：x64。
+     example/license.cpp 是授权接入（全部 SDK 调用），product.cpp 是「核心数据与算法来自服务端」的示范；
+     example/ui/ 下是界面：app.cpp 是全部界面代码（主题、页面、窗口与入口），imgui/ 是界面库。先读 example/README.md。
+     SDK 就是 authsys.h + authsys.cpp 两个文件，直接编进本工程；ImGui 与 d3d11 只是示例界面需要。 -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-0003-4A5B-9C6D-0123456789AB}</ProjectGuid>
+    <RootNamespace>authsys_demo</RootNamespace>
+    <ProjectName>authsys_demo</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)'=='Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <!-- 编译输出统一放到 sdk/cpp/build（不进仓库）：bin 是成品，obj 是中间文件。vs 目录里只留工程文件 -->
+    <OutDir>$(MSBuildProjectDirectory)\..\build\bin\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\build\obj\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level4</WarningLevel>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..;$(MSBuildProjectDirectory)\..\example\ui\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>wWinMainCRTStartup</EntryPointSymbol>
+      <AdditionalDependencies>winhttp.lib;bcrypt.lib;advapi32.lib;user32.lib;gdi32.lib;comdlg32.lib;shell32.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link><GenerateDebugInformation>true</GenerateDebugInformation></Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- SDK 本体就这一个源文件；接入自己的工程时也是这样加进去 -->
+    <ClCompile Include="..\authsys.cpp"><TreatWarningAsError>true</TreatWarningAsError></ClCompile>
+    <ClCompile Include="..\example\ui\app.cpp" />
+    <ClCompile Include="..\example\license.cpp" />
+    <ClCompile Include="..\example\product.cpp" />
+    <!-- Dear ImGui（example/ui/imgui，MIT）：核心 + Win32 / DX11 后端；第三方代码不开 W4 -->
+    <ClCompile Include="..\example\ui\imgui\imgui.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+    <ClCompile Include="..\example\ui\imgui\imgui_draw.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+    <ClCompile Include="..\example\ui\imgui\imgui_tables.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+    <ClCompile Include="..\example\ui\imgui\imgui_widgets.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+    <ClCompile Include="..\example\ui\imgui\backends\imgui_impl_win32.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+    <ClCompile Include="..\example\ui\imgui\backends\imgui_impl_dx11.cpp"><WarningLevel>Level1</WarningLevel></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\authsys.h" />
+    <ClInclude Include="..\example\license.h" />
+    <ClInclude Include="..\example\product.h" />
+    <ClInclude Include="..\example\ui\imgui\imgui.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

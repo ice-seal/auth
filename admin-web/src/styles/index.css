@@ -1,0 +1,5 @@
+/* 全局样式入口：顺序不可调换（变量 → 基础 → 组件微调） */
+@import 'element-plus/theme-chalk/dark/css-vars.css';
+@import './tokens.css';
+@import './base.css';
+@import './element.css';

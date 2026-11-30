@@ -1,0 +1,31 @@
+# systemd 单元示例：复制到 /etc/systemd/system/authsys.service，按实际路径与用户修改
+#   sudo systemctl daemon-reload && sudo systemctl enable --now authsys
+#   sudo journalctl -u authsys -f
+[Unit]
+Description=AuthSys 网络验证服务端
+After=network.target
+
+[Service]
+Type=simple
+User=authsys
+WorkingDirectory=/opt/authsys/server
+Environment=NODE_ENV=production
+# 告诉服务端它有托管（退出后会被拉起）。安装向导改了反代设置时据此自己重启
+Environment=AUTHSYS_SUPERVISOR=systemd
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=3
+# 停止时 systemd 发 SIGTERM，服务端先处理完在途请求，再把在线会话存进数据库（下次启动恢复，客户端不掉线），最多等 8 秒
+KillSignal=SIGTERM
+TimeoutStopSec=15
+# 文件系统只读（ProtectSystem=strict 才让 ReadWritePaths 生效），只有数据目录（SQLite、签名私钥、资源文件、备份）可写
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/authsys/server/data
+NoNewPrivileges=true
+# 新建的文件（数据库、WAL、备份、密钥）只有运行账号可读写：库里有全部卡密明文与口令哈希
+UMask=0077
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

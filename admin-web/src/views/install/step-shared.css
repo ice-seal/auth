@@ -1,0 +1,32 @@
+/* 安装向导各步骤共用的几条样式（步骤标题、说明、字段下的小字、间距）。各步骤组件用 <style scoped src> 引入，所以仍然是 scoped 的。 */
+.step-head {
+  margin-bottom: 20px;
+}
+.step-head h2 {
+  margin: 0 0 5px;
+  font-family: var(--as-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--el-text-color-primary);
+}
+.step-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--el-text-color-secondary);
+}
+
+.field-note {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--el-text-color-secondary);
+}
+.field-note.ok {
+  color: var(--el-color-success);
+}
+.mb {
+  margin-bottom: 16px;
+}
